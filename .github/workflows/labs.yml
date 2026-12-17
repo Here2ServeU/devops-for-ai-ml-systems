@@ -1,0 +1,36 @@
+name: labs
+
+# Runs every chapter's Stage 2 check end to end, exactly as a student would
+# (make check), on Ubuntu 24.04 with real Docker.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  chapter:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter:
+          - chapter-01-ship-the-model-like-code
+          - chapter-02-pack-it-once
+          - chapter-03-no-green-no-ship
+    steps:
+      - uses: actions/checkout@v7
+      - name: make check
+        run: make -C ${{ matrix.chapter }} check
+        env:
+          REQUIRE_DOCKER: "1"
+
+  setup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Doctor
+        run: bash setup/doctor.sh
+      - name: The short paths still work
+        run: for i in 1 2 3; do bash modules/module-$i/start.sh --reset; done && bash modules/module-1/start.sh --clean

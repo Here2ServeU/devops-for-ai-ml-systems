@@ -1,0 +1,42 @@
+# Cheat sheet · DevOps for AI-ML Systems
+
+## Git: the time machine (Chapter 01)
+
+| Command | What it does |
+|---|---|
+| `git status --short` | What changed since the last snapshot? |
+| `git diff` · `git diff --stat` | Show the changes · just count them per file |
+| `git commit -am "why"` | Save every tracked change |
+| `git log --oneline` · `git show HEAD` | The history · what the last commit changed |
+| `git restore FILE` | Throw away unsaved edits to a file. **No undo.** |
+| `git revert HEAD` | Undo a commit safely, with a new commit |
+| `git tag -a model-v1 -m "why"` | Name a commit so you can find it again |
+
+## Docker: the lunchbox (Chapter 02)
+
+| Command | What it does |
+|---|---|
+| `docker build -t name:tag .` | Build an image from the Dockerfile here |
+| `docker images` · `docker history IMAGE` | List images · see the layers |
+| `docker run -d -p 8080:8080 --name x IMAGE` | Start a container in the background |
+| `docker ps` · `docker logs x` | What's running, and is it healthy? · What did it print? |
+| `docker exec x ls -la` | Look inside the box |
+| `docker run --env-file .env IMAGE` | Give secrets at run time, never at build time |
+| `docker rm -f x` | Stop and delete a container |
+
+## Pipeline: the inspector (Chapter 03)
+
+| Command | What it does |
+|---|---|
+| `bash pipeline.sh` | Test, train, gate, build, on your machine |
+| `echo $?` | The last exit code. `0` = success |
+| `gh repo create NAME --private --source=. --push` | Put this folder on GitHub |
+| `gh run watch` · `gh run list --limit 3` | Follow a run live · list recent runs |
+
+## When it's red
+
+**Read the stage → find the change → revert or fix → push, go green.**
+
+## The four inputs
+
+**Code** (git commit) · **data** (fingerprint) · **params** (a file in git) · **environment** (a container)

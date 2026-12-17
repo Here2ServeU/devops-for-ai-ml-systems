@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# secrets never go in git
+.env
+# models are built by the pipeline, not committed: commit the recipe, not the cake
+model/
+.lab/

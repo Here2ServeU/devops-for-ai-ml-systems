@@ -1,0 +1,6 @@
+{
+  "seed": null,
+  "epochs": 20,
+  "learning_rate": 0.5,
+  "min_accuracy": 0.85
+}
