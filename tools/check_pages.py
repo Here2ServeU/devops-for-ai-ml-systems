@@ -2,7 +2,9 @@
 
 1. Every link to a file in this repo works.
 2. No page uses the old names (chapter folders, or the old repo name).
-3. No lesson page is above grade 8 (Flesch-Kincaid, the same rule as Python for AI/ML Systems).
+3. No lesson page is above grade 8 (Flesch-Kincaid).
+4. Every lesson has the same parts, 5 new words at most, and section times that add up. All five make 120 minutes.
+5. No page mentions a learner's age, or has an unfinished mark.
 """
 import re
 import sys
@@ -12,7 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_GRADE = 8.0
 LONG = 25
 PAGES = [p for p in sorted(ROOT.rglob("*.md")) if ".git" not in p.parts]
-LESSONS = [ROOT / "README.md", ROOT / "START-HERE.md", *sorted(ROOT.glob("module-0*/README.md"))]
+TAUGHT = sorted(ROOT.glob("stage-*/lesson-*/README.md"))
+LESSONS = [ROOT / "README.md", ROOT / "START-HERE.md", *TAUGHT]
+PARTS = ["The story", "The three steps", "New words", "Your ", "Lab", "Break it, then fix it", "Checkpoint", "Stuck?",
+         "Self-check", "Teach it back", "Your win"]
 
 
 def prose(markdown):
@@ -66,16 +71,40 @@ def measure(path):
     return round(grade, 1), len(words), long
 
 
+def check_lessons():
+    """The same parts in every lesson, and times that add up."""
+    problems, total = [], 0
+    for page in TAUGHT:
+        name, text = page.parent.name, page.read_text(encoding="utf-8")
+        problems += [f"{name}: no part called '{part}'" for part in PARTS if f"\n## {part}" not in text]
+        problems += [f"{name}: no {other}" for other in ("PRACTICE.md", "build-along.md", "start.sh", "e2e.sh")
+                     if not (page.parent / other).exists()]
+        if "> **Core idea:**" not in text:
+            problems.append(f"{name}: no core idea")
+        words = text.split("\n## New words")[1].split("\n## ")[0]
+        if len(re.findall(r"^\| \*\*", words, re.M)) > 5:
+            problems.append(f"{name}: more than 5 new words")
+        minutes = int(re.search(r"\n## Your (\d+) minutes", text).group(1))
+        if sum(map(int, re.findall(r"^\| \d\. .+ \| (\d+) min \|$", text, re.M))) != minutes:
+            problems.append(f"{name}: the section times don't add up to {minutes}")
+        total += minutes
+    if (len(TAUGHT), total) != (5, 120):
+        problems.append(f"{len(TAUGHT)} lessons and {total} minutes. The course map says 5 and 120")
+    return problems
+
+
 def main():
-    problems = []
+    problems = check_lessons()
     for page in PAGES:
         name, text = page.relative_to(ROOT), page.read_text(encoding="utf-8")
         for link in re.findall(r"\]\(([^)#\s]+)[^)]*\)", text):
             if "://" not in link and not (page.parent / link).exists():
                 problems.append(f"{name}: broken link {link}")
         if page.name != "CHANGELOG.md":
-            for old in re.findall(r"chapter-0\d-[a-z-]+|devops-for-ai-ml(?!-systems)", text):
+            for old in re.findall(r"chapter-0\d-[a-z-]+|devops-for-ai-ml(?!-systems)|Module 0\d(?! has moved)", text):
                 problems.append(f"{name}: old name {old}")
+        if re.search(r"\b\d+[- ]year[- ]old\b(?! large dog)|\\?\[(?:ADD|VERIFY)\b", text):
+            problems.append(f"{name}: mentions a learner's age, or has an unfinished mark")
     print("  grade  page")
     for page in LESSONS:
         grade, _, _ = measure(page)

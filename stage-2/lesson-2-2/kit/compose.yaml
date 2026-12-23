@@ -1,0 +1,11 @@
+# One file, the whole team. The API is already here. Finish the three missions.
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    # Mission 2: tell the API where the logbook is
+
+  # Mission 1: add the logbook service here
+
+# Mission 3: list the volume here

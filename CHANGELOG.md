@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-23 · 3 stages, 5 lessons, 120 minutes
+
+The course now matches the course map.
+
+| Before | Now |
+|---|---|
+| Module 00 | Lesson 1.1: Open the Counter |
+| Module 01 | Lesson 1.2: Ship the Model Like Code |
+| Module 02 | Lesson 2.1: Pack It Once |
+| (new) | Lesson 2.2: Run a Team With Docker Compose |
+| Module 03 | Lesson 3.1: No Green, No Ship |
+
+- **New Lesson 2.2:** the ticket API gets a second service, a logbook. One `compose.yaml` starts both.
+- **Every lesson now fits 25 minutes or less.** Each section has its own short explanation and time.
+- **Practice time:** the "Same skill, your Pet Shelter Helper" steps and the exercises moved to a `PRACTICE.md` in each
+  lesson. `make ready` no longer needs them. It shows them as a bonus.
+- **Checkpoints use lesson numbers:** `bash .lab/checkpoint.sh 1.2`. The old numbers 0, 1, 2 and 3 still work.
+- **Your own Dockerfile stays.** Starting a later lesson used to replace it with the sample answer, even when yours was safe.
+- The ticket-triage and pet-service labs, and every number in them, are unchanged.
+- The old lab commands, like `bash module-01/stage-1-local/start.sh`, still work.
+
+Already cloned it? Run `git pull`. For Lesson 2.2, you may need `sudo apt install -y docker-compose-v2`.
+
 ## 2026-12-22 · Lined up with Python for AI/ML Systems
 
 - **New Module 00, Open the Counter:** save a model, test it, and put it online with FastAPI. The Python course

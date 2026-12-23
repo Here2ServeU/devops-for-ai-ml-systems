@@ -1,96 +1,78 @@
 # DevOps for AI/ML Systems
 
-**Take the model you built in Python and ship it the way good teams ship code: saved, tested, online, packed
-safely, and checked by a robot.**
+**Take one model and ship it the way good teams ship code: online, repeatable, packed safely, and stopped at the door when it gets worse.**
 
-A hands-on course by **Emmanuel Naweji** · Transformed 2 Succeed (T2S).
-For beginners and working pros who can train a model and now need to ship one.
+A hands-on course by **Emmanuel Naweji** · Transformed 2 Succeed (T2S). Plain, everyday words. Free, on your own computer.
 
-📚 **Part of the T2S course library at [transformed2succeed.com/membership](https://www.transformed2succeed.com/membership).**
-Subscribe once and get access to **all** T2S courses.
+## Start here
 
-Everything here is written in plain, everyday language. If a smart
-12-year-old couldn't follow it, we wrote it wrong.
+1. **Watch one setup video.** It installs Git, Python and VS Code: **[Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0)** · **[Windows](https://www.youtube.com/watch?v=f091sbQSv7I)**
+2. Follow **[START-HERE.md](START-HERE.md)**. It adds a Linux shell and Docker, and downloads the course.
+3. Open **[Lesson 1.1](stage-1/lesson-1-1/README.md)**.
 
-## Where this course fits
+## The promise
 
-**Course 3 of 4 prerequisites for *Zero to AI/ML Systems Engineering*:**
+> By the end, you take one model and ship it: online, repeatable, packed safely, and stopped at the door when it gets worse.
 
-| # | Course | What it gives you |
-|:-:|---|---|
-| 1 | [Linux for AI/ML Systems](https://github.com/Here2ServeU/linux-for-ai-ml-systems) | The terminal, files, processes |
-| 2 | [Python for AI/ML Systems](https://github.com/Here2ServeU/python-for-ai-ml-systems) | The Pet Shelter Helper: data in, a fairly tested model, an AI summary |
-| **3** | **DevOps for AI/ML Systems** (you are here) | **That same model: saved, tested, online, packed and gated** |
-| 4 | Cloud for AI/ML (coming soon) | Bills, identity, networks, Terraform |
-
-Then comes [Zero to AI/ML Systems Engineering](https://github.com/Here2ServeU/zero-2-ai-systems-engineer), where
-you meet these skills again in Chapters 05, 06 and 09. After that comes the **ARK Agent Platform**, where AI
-agents are files in git. The skill-by-skill map is in [docs/READY-FOR-Z2AI-AND-ARK.md](docs/READY-FOR-Z2AI-AND-ARK.md).
-
-## The one picture to keep in your head
+## The one picture
 
 **Your model is a cake, and you run the bakery.**
 
-| In the bakery | In your project |
-|---|---|
-| The counter | An API: other programs order here, and get an answer |
-| The recipe | Code, data, settings and Python version: the four inputs |
-| The receipt on every cake | `model/card.json`: what this model was made from, and how good it is |
-| The lunchbox | A container: the model and everything it needs, packed once |
-| The inspector at the door | The pipeline: no green, no ship |
+| In the bakery | In your project | Lesson |
+|---|---|:-:|
+| **The counter** | An API: other programs order here, and get an answer | 1.1 |
+| **The recipe** | Code, data, settings and Python version, with a receipt for every cake | 1.2 |
+| **The lunchbox** | A container: the model and everything it needs, packed once. Then two boxes that work as a team | 2.1, 2.2 |
+| **The inspector at the door** | The pipeline: no green, no ship | 3.1 |
+
+## The journey: 3 stages, 5 lessons, 120 minutes
+
+| Lesson | Title | Core idea | You make | Time |
+|:-:|---|---|---|:-:|
+| | **Stage 1: Serve It and Save the Recipe** | | | **50 min** |
+| 1.1 | [Open the Counter](stage-1/lesson-1-1/README.md) | *Save it. Test it. Serve it.* | A model that answers at `/predict` | 25 min |
+| 1.2 | [Ship the Model Like Code](stage-1/lesson-1-2/README.md) | *Same inputs, same model.* | A model you can rebuild, tagged `model-v1` | 25 min |
+| | **Stage 2: Pack It and Run It** | | | **45 min** |
+| 2.1 | [Pack It Once](stage-2/lesson-2-1/README.md) | *Pack it once. Run it anywhere.* | A safe image, with no secrets | 25 min |
+| 2.2 | [Run a Team With Docker Compose](stage-2/lesson-2-2/README.md) | *One file, one command.* | Two services that talk | 20 min |
+| | **Stage 3: Guard the Door** | | | **25 min** |
+| 3.1 | [No Green, No Ship](stage-3/lesson-3-1/README.md) | *Set the bar before you see the result.* | A pipeline that blocks a bad model | 25 min |
+
+Setup and practice time are separate. Tick each lesson off in [PROGRESS.md](PROGRESS.md).
 
 ## Two small projects
 
 | Project | What it is | Where you use it |
 |---|---|---|
-| **pet-service** | The Pet Shelter Helper's model, from the Python course. It grows in every module. | All of Module 00, then one step in Modules 01, 02 and 03 |
-| **ticket-triage** | A tiny model that labels support tickets as `urgent` or `normal`. Plain Python, with nothing to install. | The main lab in Modules 01, 02 and 03 (the same labs as the videos) |
+| **pet-service** | The Pet Shelter Helper's model, from the Python course | Lesson 1.1, then the practice pages |
+| **ticket-triage** | A tiny model that labels support tickets as `urgent` or `normal`. Plain Python, with nothing to install | Lessons 1.2, 2.1, 2.2 and 3.1 |
 
-You learn each skill on ticket-triage, where nothing gets in the way. Then you use it on your own model.
+You learn each skill on ticket-triage, where nothing gets in the way.
+Then each **PRACTICE.md** page lets you use it on your own pet model, whenever you like.
 
-## The four promises
+## Check your work
 
-1. **I can put it online.** Saved, tested, and open for questions.
-2. **I can rebuild it.** Same inputs, same model, down to the last byte.
-3. **I can run it anywhere.** One safe box, with no secrets inside.
-4. **I can stop a bad one.** A robot checks every change before users see it.
+| Command | What it tells you |
+|---|---|
+| `bash .lab/checkpoint.sh 1.2` | A score out of 3 for your own project, with hints. Use your lesson's number |
+| `make check` | Does the course work on this computer? Inside a lesson folder, it checks only that lesson |
+| `make ready` | Are you ready for the next course? |
 
-## The journey
+`make check` uses throwaway copies. It never touches your own projects.
 
-| # | Module | Phrase | You'll be able to | Time |
-|:-:|---|---|---|:-:|
-| 00 | [Open the Counter](module-00/README.md) | *Save it. Test it. Serve it.* | Save a model, test it, and put it online with FastAPI | ~45 min |
-| 01 | [Ship the Model Like Code](module-01/README.md) | *Same inputs, same model.* | Rebuild a model exactly, and catch a teammate's silent data change | ~55 min |
-| 02 | [Pack It Once](module-02/README.md) | *Pack it once. Run it anywhere.* | Put a model in a container, and find the secret hiding inside | ~60 min |
-| 03 | [No Green, No Ship](module-03/README.md) | *No green, no ship.* | Build a pipeline that blocks a worse model, even when it looks better | ~65 min |
+## Where this course fits
 
-Tick each one off in [PROGRESS.md](PROGRESS.md).
+This is **course 3 of 12**, and foundation 3 of 4:
 
-## Every module, the same two stages
+| # | Course | |
+|:-:|---|---|
+| 1 | [Linux for AI/ML Systems](https://github.com/Here2ServeU/linux-for-ai-ml-systems) | The terminal, files and programs |
+| 2 | [Python for AI/ML Systems](https://github.com/Here2ServeU/python-for-ai-ml-systems) | The Pet Shelter Helper: clean data, a fairly judged model, a first API |
+| **3** | **DevOps for AI/ML Systems** | **You are here** |
+| 4 | Cloud for AI/ML Systems | Coming soon |
 
-| Stage | Question | Where | Cost |
-|---|---|---|---|
-| **1. Do the lab** | Can I solve it myself? | Your laptop (`~/pet-service` or `~/ticket-triage`) | Free |
-| **2. Check it** | Does the whole lab work, end to end? | Your laptop (a throwaway copy) | Free |
-
-Every module has the same layout (see the [module template](docs/MODULE_TEMPLATE.md)) and the same `make`
-commands: `make local`, `make reset`, `make clean`, `make score`, `make check`. **`make` is the shortcut, not
-the lesson.** Each README shows the real commands first.
-
-## Start here
-
-Open **[START-HERE.md](START-HERE.md)**. It gets your computer ready in about 10 minutes. Then open
-[Module 00](module-00/README.md).
-
-Keep the [cheat sheet](docs/cheatsheet.md) and the [GLOSSARY](GLOSSARY.md) open in a second tab.
-
-## Finish line
-
-```bash
-bash setup/ready.sh
-```
-
-It scores both of your projects. When every line says `3 / 3`, it says you're ready for the next step.
+It leads to Chapters 06, 09, 14 and 15 of [Zero to AI/ML Systems Engineering](https://github.com/Here2ServeU/zero-2-ai-systems-engineer),
+and to Lessons 01 and 02 of the ARK Agent Platform. See [what each lesson prepares you for](docs/READY-FOR-Z2AI-AND-ARK.md).
 
 ## Capstone
 
@@ -102,40 +84,20 @@ Take one model **you** own, like the one from your Python capstone, and make the
 - **Gated:** a pipeline that goes red when the model falls below a bar you set first. Pick the score that
   matters, not the one that looks good.
 
-## How to read this repo
+## What's in this repo
 
-```
-devops-for-ai-ml-systems/
-├── START-HERE.md            # set up your computer, once
-├── COURSE_MAP.md            # the bakery: every block, its picture, its real name
-├── PROGRESS.md              # tick each block as it turns green
-├── GLOSSARY.md              # every new word, in plain language
-├── Makefile                 # make help · tools · check · ready · pages
-├── setup/                   # doctor.sh (is my machine ready?) · ready.sh (am I ready for the next step?)
-├── pet-service/             # the Pet Shelter Helper's model (copied to ~/pet-service)
-├── app/                     # ticket-triage (copied to ~/ticket-triage)
-├── module-00/               # Open the Counter
-│   ├── README.md            # the lesson and the lab guide
-│   ├── Makefile             # make local · reset · clean · score · check
-│   ├── stage-1-local/       # the lab scripts you run
-│   ├── tests/               # Stage 2: the end-to-end check
-│   └── docs/                # one-page build-along sheet
-├── module-01/               # Ship the Model Like Code · same layout
-├── module-02/               # Pack It Once · same layout
-├── module-03/               # No Green, No Ship · same layout
-├── solutions/               # sample answers for pet-service
-├── lab/                     # shared helpers and the checkpoints that score you
-├── docs/                    # READY-FOR-Z2AI-AND-ARK · cheat sheet · module template
-├── tools/check_pages.py     # no broken links, and no page above grade 8
-└── modules/                 # short paths from the first slides; they run the module scripts
-```
-
-## Get every course
-
-This repo is one course in the **Transformed 2 Succeed (T2S)** membership. Subscribe at
-**[transformed2succeed.com/membership](https://www.transformed2succeed.com/membership)** for **all** T2S
-courses, and new modules and courses as they're released.
+| Folder or file | What it's for |
+|---|---|
+| `stage-1/`, `stage-2/`, `stage-3/` | The lessons. Each has a `README.md`, a `PRACTICE.md`, a one-page `build-along.md` and its lab scripts |
+| [COURSE_MAP.md](COURSE_MAP.md) | Every section and its time, on one page |
+| [GLOSSARY.md](GLOSSARY.md) · [cheat sheet](docs/cheatsheet.md) | Keep these open in a second tab |
+| `pet-service/`, `app/` | The two projects. The labs copy them to your home folder |
+| [solutions/](solutions/README.md) | Sample answers. Try first |
+| `setup/`, `lab/`, `tools/` | The scripts behind the checks |
+| `module-00/` to `module-03/`, `modules/` | Old paths. They still work, and point to the new lessons |
 
 ## License
 
 Code: MIT. Course text and slides: © Emmanuel Naweji. See [LICENSE](LICENSE).
+
+**Get every course with the T2S membership: [transformed2succeed.com/membership](https://www.transformed2succeed.com/membership)**

@@ -1,6 +1,6 @@
 name: labs
 
-# Runs every module's Stage 2 check end to end, exactly as a student would
+# Runs every lesson's check end to end, exactly as a student would
 # (make check), on Ubuntu 24.04 with real Docker.
 on:
   push:
@@ -10,16 +10,16 @@ permissions:
   contents: read
 
 jobs:
-  module:
+  lesson:
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        module: [module-00, module-01, module-02, module-03]
+        lesson: [stage-1/lesson-1-1, stage-1/lesson-1-2, stage-2/lesson-2-1, stage-2/lesson-2-2, stage-3/lesson-3-1]
     steps:
       - uses: actions/checkout@v7
       - name: make check
-        run: make -C ${{ matrix.module }} check
+        run: make -C ${{ matrix.lesson }} check
         env:
           REQUIRE_DOCKER: "1"
 
@@ -29,9 +29,22 @@ jobs:
       - uses: actions/checkout@v7
       - name: Doctor
         run: bash setup/doctor.sh
-      - name: The lesson pages (links, old names, reading level)
+      - name: The lesson pages (links, layout, times, reading level)
         run: make pages
       - name: The sample answers reach the finish line
         run: bash setup/ready.sh --solution
       - name: The short paths still work
-        run: for i in 1 2 3; do bash modules/module-$i/start.sh --reset; done && bash modules/module-1/start.sh --clean
+        run: |
+          set -e
+          for i in 1 2 3; do bash modules/module-$i/start.sh --reset; done
+          for i in 01 02 03; do bash module-$i/stage-1-local/start.sh --reset; done
+          bash modules/module-1/start.sh --clean
+          bash module-00/stage-1-local/start.sh && bash module-00/stage-1-local/start.sh --clean
+
+  # One name to look for: green only when every job above is green.
+  check:
+    needs: [lesson, setup]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.lesson.result }} ${{ needs.setup.result }}" = "success success"

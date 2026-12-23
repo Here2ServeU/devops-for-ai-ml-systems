@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Scores your own ~/ticket-triage.   bash .lab/checkpoint.sh <module: 1, 2 or 3>
+# Scores your own ~/ticket-triage.   bash .lab/checkpoint.sh <lesson: 1.2, 2.1, 2.2 or 3.1>
+# The old numbers still work: 1 is Lesson 1.2, 2 is Lesson 2.1, 3 is Lesson 3.1.
 # It only reads your project. It changes nothing.
 cd "${LAB_DIR:-$HOME/ticket-triage}" || exit 2
 score=0
@@ -23,23 +24,39 @@ gate_passes()    { python3 src/evaluate.py; }
 bar_kept()       { [ "$(json params.json min_accuracy)" = "0.85" ]; }
 reverted()       { git log --format=%s | grep -q '^Revert "tune: faster training'; }
 
-case "${1:-}" in
-  1) check "The seed is pinned and committed"        "set \"seed\": 42 in params.json, then git commit -am \"pin seed\"" seed_saved
+# Lesson 2.2 reads compose.yaml from your last commit, the way Docker reads it.
+team() {  # a Python test on the finished settings, called s
+  git show HEAD:compose.yaml | docker compose --project-directory . -f - config --format json |
+    python3 -c "import json, sys; c = json.load(sys.stdin); s = c['services']; sys.exit(0 if ($1) else 1)"
+}
+two_services()   { team "'api' in s and 'build' in s['api'] and s['logbook']['build']['context'].rstrip('/').endswith('/logbook')"; }
+by_name()        { team "(s['api'].get('environment') or {}).get('LOGBOOK_URL', '').rstrip('/') == 'http://logbook:9000' and 'logbook' in s"; }
+keeps_notes()    { team "any(v['type'] == 'volume' and v.get('source') and v['target'].rstrip('/') == '/data' for v in s['logbook'].get('volumes', []))"; }
+
+lesson="${1:-}"
+case "$lesson" in 1) lesson=1.2 ;; 2) lesson=2.1 ;; 3) lesson=3.1 ;; esac
+case "$lesson" in
+  1.2) check "The seed is pinned and committed"        "set \"seed\": 42 in params.json, then git commit -am \"pin seed\"" seed_saved
      check "The receipt matches your saved data"      "git restore data/tickets.csv, then python3 src/train.py" receipt_match
      check "The model is tagged model-v1"             "git tag -a model-v1 -m \"first reproducible model\"" tagged ;;
-  2) check "The image copies only what it needs"      "replace COPY . . with COPY src/ src/ and COPY model/ model/, then commit" no_copy_all
+  2.1) check "The image copies only what it needs"      "replace COPY . . with COPY src/ src/ and COPY model/ model/, then commit" no_copy_all
      check ".dockerignore keeps .env and .git out"    "add .env and .git to .dockerignore, then commit" ignores
      check "The container doesn't run as root"        "add a USER line to the Dockerfile, then commit" not_root ;;
-  3) check "The bad change was reverted, not hidden"  "bash .lab/break_it.sh, then git revert --no-edit HEAD" reverted
+  2.2) if ! docker compose version >/dev/null 2>&1; then echo "error: Docker Compose is missing. Run: bash setup/doctor.sh"; exit 2; fi
+     check "The team has an api and a logbook"        "add the logbook service with build: ./logbook, then commit compose.yaml" two_services
+     check "The api finds the logbook by its name"    "set LOGBOOK_URL to http://logbook:9000 for the api, then commit" by_name
+     check "The notes are kept in a named volume"     "give logbook the volume notes:/data, list notes under volumes, then commit" keeps_notes ;;
+  3.1) check "The bad change was reverted, not hidden"  "bash .lab/break_it.sh, then git revert --no-edit HEAD" reverted
      check "The quality gate passes"                  "python3 src/train.py, then python3 src/evaluate.py" gate_passes
      check "The bar is still 85%"                     "put \"min_accuracy\": 0.85 back in params.json" bar_kept ;;
-  *) echo "Usage: bash .lab/checkpoint.sh <module: 1, 2 or 3>"; exit 2 ;;
+  *) echo "Usage: bash .lab/checkpoint.sh <lesson: 1.2, 2.1, 2.2 or 3.1>"; exit 2 ;;
 esac
 echo
 echo "Score: $score / 3"
 [ "$score" -eq 3 ] || exit 1
-case "$1" in
-  1) echo "You can rebuild this exact model any day you like." ;;
-  2) echo "You packed a model safely. No secrets in the box." ;;
-  3) echo "You built a pipeline that refuses to ship a worse model." ;;
+case "$lesson" in
+  1.2) echo "You can rebuild this exact model any day you like." ;;
+  2.1) echo "You packed a model safely. No secrets in the box." ;;
+  2.2) echo "You run a small system: two services, one file, one command." ;;
+  3.1) echo "You built a pipeline that refuses to ship a worse model." ;;
 esac

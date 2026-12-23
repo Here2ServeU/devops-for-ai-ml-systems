@@ -1,33 +1,29 @@
-# Your Progress
+# Your progress
 
-Tick each box when its checkpoint turns green. Your map lights up one block at a time.
+Type an `x` between the brackets when you finish: `[x]`. There's no clock.
 
-**Blocks built: 0 of 4**
+**Set up**
+- [ ] I watched the setup video, and `bash setup/doctor.sh` says `[OK]`
 
-| # | Block | Stage 1: lab scored 3 / 3 | Stage 2: `make check` GREEN |
-|---|---|---|---|
-| 00 | The counter | [ ] | [ ] |
-| 01 | The recipe and the receipt | [ ] | [ ] |
-| 02 | The lunchbox | [ ] | [ ] |
-| 03 | The inspector at the door | [ ] | [ ] |
+**Stage 1: Serve It and Save the Recipe**
+- [ ] 1.1 My model is saved, tested and online (`Score: 3 / 3`)
+- [ ] 1.2 I can rebuild the same model, and I tagged it (`Score: 3 / 3`)
 
-**Speed round:** after `make reset`, solve the module again without looking.
+**Stage 2: Pack It and Run It**
+- [ ] 2.1 My box has no secrets, and Docker says it's healthy (`Score: 3 / 3`)
+- [ ] 2.2 Two services start with one command, and find each other by name (`Score: 3 / 3`)
 
-| # | Goal | Done? |
-|---|---|---|
-| 00 | Save, test, serve in 15 minutes | [ ] |
-| 01 | Pin, commit, tag in 5 minutes | [ ] |
-| 02 | Build, find the leak, fix it in 10 minutes | [ ] |
-| 03 | Green, red, revert in 5 minutes | [ ] |
+**Stage 3: Guard the Door**
+- [ ] 3.1 My pipeline blocked the 48.3% model (`Score: 3 / 3`)
+- [ ] `make ready` says I'm ready for the next course
 
-**Your Pet Shelter Helper:** the same skill, on your own model (`~/pet-service`).
+**Practice time: the same skills on your Pet Shelter Helper**
+- [ ] 1.2 The same fingerprint twice, tagged `pet-model-v1`
+- [ ] 2.1 The box answers `0.844` for the kitten
+- [ ] 3.1 The 77.9% model is blocked, reverted, and green again
+- [ ] `bash .lab/checkpoint.sh ship` says `Score: 3 / 3`
 
-- [ ] Module 01: same fingerprint twice, tagged `pet-model-v1`.
-- [ ] Module 02: the box answers `0.844` for the kitten.
-- [ ] Module 03: 77.9% accuracy blocked, reverted, green again.
-- [ ] `bash .lab/checkpoint.sh ship` says `Score: 3 / 3`.
-
-**Finish line**
-
-- [ ] `bash setup/ready.sh` says **You're ready for Zero to AI/ML Systems Engineering, Chapters 05, 06 and 09.**
-- [ ] **Capstone:** one of your own models, online, rebuildable, packed safely and gated (see the [README](README.md#capstone)).
+**Make it stick**
+- [ ] I taught one lesson back to someone in 60 seconds
+- [ ] I did one lesson again from zero, with `start.sh --reset`
+- [ ] I shipped a model of my own (the [capstone](README.md#capstone))

@@ -1,6 +1,6 @@
 # Cheat sheet · DevOps for AI/ML Systems
 
-## The counter: save, test, serve (Module 00)
+## The counter: save, test, serve (Lesson 1.1)
 
 | Command | What it does |
 |---|---|
@@ -10,7 +10,7 @@
 | `uvicorn serve:app --app-dir src --port 8000` | Put the model online |
 | `curl -s localhost:8000/ready` | Can it answer yet? |
 
-## Git: the time machine (Module 01)
+## Git: the time machine (Lesson 1.2)
 
 | Command | What it does |
 |---|---|
@@ -22,7 +22,7 @@
 | `git revert HEAD` | Undo a commit safely, with a new commit |
 | `git tag -a model-v1 -m "why"` | Name a commit so you can find it again |
 
-## Docker: the lunchbox (Module 02)
+## Docker: the lunchbox (Lesson 2.1)
 
 | Command | What it does |
 |---|---|
@@ -34,7 +34,19 @@
 | `docker run --env-file .env IMAGE` | Give secrets at run time, never at build time |
 | `docker rm -f x` | Stop and delete a container |
 
-## Pipeline: the inspector (Module 03)
+## Docker Compose: the team (Lesson 2.2)
+
+| Command | What it does |
+|---|---|
+| `docker compose up -d --build` | Build and start every service in `compose.yaml` |
+| `docker compose ps` · `docker compose logs api` | Who's running? · What did this one say? |
+| `docker compose config -q` | Is the file written correctly? No output means yes |
+| `docker compose down` | Stop and remove the team. Named volumes stay |
+| `docker compose down -v` | The same, and delete the volumes too. **No undo.** |
+
+One container finds another by its **service name**, never `localhost`.
+
+## Pipeline: the inspector (Lesson 3.1)
 
 | Command | What it does |
 |---|---|
@@ -50,4 +62,4 @@
 
 ## The four inputs
 
-**Code** (git commit) · **data** (fingerprint) · **params** (a file in git) · **environment** (a container)
+**Code** (git commit) · **data** (fingerprint) · **settings** (a file in git) · **Python version** (a container)

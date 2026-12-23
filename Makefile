@@ -1,8 +1,8 @@
 # DevOps for AI/ML Systems: top-level commands.
-# Each module has its own Makefile (make local / reset / clean / score / check).
+# Each lesson has its own Makefile (make local / reset / clean / score / check).
 
-SHELL    := /bin/bash
-MODULES := $(sort $(wildcard module-*))
+SHELL   := /bin/bash
+LESSONS := $(sort $(wildcard stage-*/lesson-*))
 
 .DEFAULT_GOAL := help
 .PHONY: help tools check ready pages
@@ -10,18 +10,18 @@ MODULES := $(sort $(wildcard module-*))
 help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-6s %s\n", $$1, $$2}'
 	@echo ""
-	@echo "  To do a lab, go into its module first, for example:"
-	@echo "      cd module-01 && make help"
+	@echo "  To do a lab, go into its lesson first, for example:"
+	@echo "      cd stage-1/lesson-1-1 && make help"
 
 tools: ## Check your machine
 	bash setup/doctor.sh
 
-check: ## Run every module's Stage 2 check (the same thing CI runs)
-	@set -e; export PET_VENV="$${PET_VENV:-$$(mktemp -d)/box}"; for c in $(MODULES); do echo "== $$c"; $(MAKE) --no-print-directory -C $$c check; done
-	@echo "All modules: GREEN"
+check: ## Run every lesson's check (the same thing CI runs)
+	@set -e; T="$$(mktemp -d)"; trap 'rm -rf "$$T"' EXIT; export PET_VENV="$${PET_VENV:-$$T/box}"; for l in $(LESSONS); do echo "== $$l"; $(MAKE) --no-print-directory -C $$l check; done
+	@echo "All lessons: GREEN"
 
-ready: ## Am I ready for Zero to AI/ML Systems Engineering?
+ready: ## Am I ready for Cloud for AI/ML Systems?
 	@bash setup/ready.sh
 
-pages: ## Check the lesson pages: links, old names and reading level
+pages: ## Check the lesson pages: links, layout, times and reading level
 	python3 tools/check_pages.py
