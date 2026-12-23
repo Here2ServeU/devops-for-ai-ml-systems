@@ -1,9 +1,11 @@
-# Shared helpers for the chapter start scripts.
-# The lab is always ~/ticket-triage (set LAB_DIR to build it somewhere else).
+# Shared helpers for the module start scripts.
+# The ticket lab is always ~/ticket-triage (set LAB_DIR to build it somewhere else).
+# The pet lab is always ~/pet-service (set PET_DIR to build it somewhere else).
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 LAB="${LAB_DIR:-$HOME/ticket-triage}"
 export LAB_DIR="$LAB"
 MARK=".lab/built-by-t2s"
+CONTAINER="triage"
 
 die() { echo "error: $1" >&2; exit 1; }
 
@@ -16,7 +18,7 @@ remove_lab() {
 
 clean_lab() {
   if [ ! -e "$LAB" ]; then echo "Nothing to clean: $LAB doesn't exist."; return 0; fi
-  if command -v docker >/dev/null && docker info >/dev/null 2>&1; then docker rm -f triage >/dev/null 2>&1 || true; fi
+  if command -v docker >/dev/null && docker info >/dev/null 2>&1; then docker rm -f "$CONTAINER" >/dev/null 2>&1 || true; fi
   remove_lab
   echo "Removed $LAB"
 }
@@ -26,18 +28,45 @@ fresh_copy() {
   cd "$LAB"
   python3 src/make_data.py >/dev/null
   mkdir -p .lab
-  echo "Built by devops-for-ai-ml. Safe to delete with: start.sh --clean" > "$MARK"
-  cp "$REPO_ROOT/chapter-01-ship-the-model-like-code/stage-1-local/teammate.sh" \
-     "$REPO_ROOT/chapter-03-no-green-no-ship/stage-1-local/break_it.sh" \
+  echo "Built by devops-for-ai-ml-systems. Safe to delete with: start.sh --clean" > "$MARK"
+  cp "$REPO_ROOT/module-01/stage-1-local/teammate.sh" \
+     "$REPO_ROOT/module-03/stage-1-local/break_it.sh" \
      "$REPO_ROOT/lab/checkpoint.sh" .lab/
+  first_commit "baseline: ticket-triage model, data and code"
+}
+
+first_commit() {
   git init -q -b main
   git config user.name  >/dev/null || git config user.name  "T2S Learner"
   git config user.email >/dev/null || git config user.email "learner@example.com"
-  git add -A && git commit -q -m "baseline: ticket-triage model, data and code"
+  git add -A && git commit -q -m "$1"
 }
 
-# Chapter 02 starts here: seed pinned, model trained, and a pretend secret in .env
-to_end_of_chapter_1() {
+# Module 00: the Pet Shelter Helper's model, as a project of its own at ~/pet-service
+use_pet_lab() {
+  LAB="${PET_DIR:-$HOME/pet-service}"
+  CONTAINER="pets"
+}
+
+fresh_pet_copy() {
+  cp -r "$REPO_ROOT/pet-service" "$LAB"
+  cd "$LAB"
+  mkdir -p .lab
+  echo "Built by devops-for-ai-ml-systems. Safe to delete with: start.sh --clean" > "$MARK"
+  cp "$REPO_ROOT/lab/pet-checkpoint.sh" .lab/checkpoint.sh
+  cp "$REPO_ROOT/lab/pet_check.py" "$REPO_ROOT/module-03/stage-1-local/pet_tune.sh" .lab/
+  first_commit "baseline: the Pet Shelter Helper's model"
+}
+
+# The three answers from Module 00, for anyone who starts at a later module
+solve_pet_lab() {
+  cp "$REPO_ROOT/solutions/pet-service/src/"*.py src/
+  cp "$REPO_ROOT/solutions/pet-service/tests/"*.py tests/
+  git add -A && git commit -q -m "save, test and serve the model"
+}
+
+# Module 02 starts here: seed pinned, model trained, and a pretend secret in .env
+to_end_of_module_1() {
   cd "$LAB"
   python3 - <<'P'
 import json
@@ -52,9 +81,9 @@ P
   python3 src/train.py >/dev/null
 }
 
-# Chapter 03 starts here: the safe Dockerfile from Chapter 02 is committed
-to_end_of_chapter_2() {
-  to_end_of_chapter_1
+# Module 03 starts here: the safe Dockerfile from Module 02 is committed
+to_end_of_module_2() {
+  to_end_of_module_1
   cp Dockerfile.fixed Dockerfile && cp .dockerignore.fixed .dockerignore
   git add Dockerfile .dockerignore
   git diff --cached --quiet || git commit -q -m "safe Dockerfile and .dockerignore"

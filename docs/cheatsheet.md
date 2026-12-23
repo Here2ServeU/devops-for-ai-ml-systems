@@ -1,6 +1,16 @@
-# Cheat sheet · DevOps for AI-ML Systems
+# Cheat sheet · DevOps for AI/ML Systems
 
-## Git: the time machine (Chapter 01)
+## The counter: save, test, serve (Module 00)
+
+| Command | What it does |
+|---|---|
+| `python3 -m venv .venv` · `source .venv/bin/activate` | Build the box · step into it |
+| `joblib.dump(thing, file)` · `joblib.load(file)` | Save a model · read it back |
+| `python3 -m unittest discover -s tests -v` | Run every test |
+| `uvicorn serve:app --app-dir src --port 8000` | Put the model online |
+| `curl -s localhost:8000/ready` | Can it answer yet? |
+
+## Git: the time machine (Module 01)
 
 | Command | What it does |
 |---|---|
@@ -12,7 +22,7 @@
 | `git revert HEAD` | Undo a commit safely, with a new commit |
 | `git tag -a model-v1 -m "why"` | Name a commit so you can find it again |
 
-## Docker: the lunchbox (Chapter 02)
+## Docker: the lunchbox (Module 02)
 
 | Command | What it does |
 |---|---|
@@ -24,13 +34,14 @@
 | `docker run --env-file .env IMAGE` | Give secrets at run time, never at build time |
 | `docker rm -f x` | Stop and delete a container |
 
-## Pipeline: the inspector (Chapter 03)
+## Pipeline: the inspector (Module 03)
 
 | Command | What it does |
 |---|---|
 | `bash pipeline.sh` | Test, train, gate, build, on your machine |
 | `echo $?` | The last exit code. `0` = success |
 | `gh repo create NAME --private --source=. --push` | Put this folder on GitHub |
+| `git switch -c NAME` · `gh pr create` · `gh pr checks` | Make a branch · propose it · see if it's green |
 | `gh run watch` · `gh run list --limit 3` | Follow a run live · list recent runs |
 
 ## When it's red

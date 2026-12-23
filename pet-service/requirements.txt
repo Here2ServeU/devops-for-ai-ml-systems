@@ -1,0 +1,10 @@
+# The same pinned tools as Python for AI/ML Systems, plus the ones that put a model online.
+# Rebuild the box anywhere with:  pip install -r requirements.txt     (Python 3.11 or newer)
+pandas==3.0.5
+numpy==2.3.5
+scikit-learn==1.9.1
+scipy==1.16.3
+joblib==1.6.0
+fastapi==0.168.4
+uvicorn==0.58.0
+httpx2==2.18.1

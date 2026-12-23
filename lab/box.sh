@@ -1,0 +1,15 @@
+# For the Stage 2 checks only: step into a box (a venv) with the pinned pet-service tools.
+# Set PET_VENV to a venv folder to build it once and reuse it. Otherwise it's built in $TMP.
+use_box() {
+  local box="${PET_VENV:-$TMP/box}" need="$PET_DIR/requirements.txt"
+  [ -x "$box/bin/python" ] || python3 -m venv "$box"
+  cmp -s "$need" "$box/built-from.txt" || { "$box/bin/pip" install -q --disable-pip-version-check -r "$need"; cp "$need" "$box/built-from.txt"; }
+  export PATH="$box/bin:$PATH"
+}
+
+# A solved pet lab, for the pet steps in Modules 01, 02 and 03
+solved_pet_lab() {
+  bash "$REPO/module-00/stage-1-local/start.sh" --solved >/dev/null
+  cd "$PET_DIR"
+  use_box
+}

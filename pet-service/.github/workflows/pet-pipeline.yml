@@ -1,0 +1,40 @@
+name: pet-pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  train-test-gate-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Box it (the pinned tools)
+        run: pip install -r requirements.txt
+
+      - name: Train
+        run: python3 src/train.py
+
+      - name: Test
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Gate (fails the run if F1 is below the bar)
+        run: python3 src/evaluate.py
+
+      - name: Build image
+        run: docker build -t pet-service:${{ github.sha }} .
+
+      - name: Keep the model receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-card
+          path: model/card.json

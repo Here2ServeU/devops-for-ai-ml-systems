@@ -1,0 +1,5 @@
+{
+  "seed": 42,
+  "class_weight": "balanced",
+  "min_f1": 0.4
+}

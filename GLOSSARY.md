@@ -2,7 +2,21 @@
 
 Every new word in the course, in plain language.
 
-## Chapter 01 · The recipe and the receipt
+## Module 00 · The counter
+
+| Word | Plain words |
+|---|---|
+| **joblib** | A tool that saves a Python object, like a model, to a file. |
+| **Unit test** | A small function that checks one promise, and fails loudly when it's broken. |
+| **API** | A way for one program to ask another program for something. |
+| **Endpoint** | One door of an API, like `/predict`. |
+| **FastAPI** | A Python tool for building APIs. It checks every order against a form. |
+| **Port** | A numbered door on a computer. The pet service uses 8000, and ticket-triage uses 8080. |
+| **`/health`** | "Are you alive?" The program is running. |
+| **`/ready`** | "Can you answer?" The model is loaded. |
+| **Environment variable** | A setting you give a program from outside its code. |
+
+## Module 01 · The recipe and the receipt
 
 | Word | Plain words |
 |---|---|
@@ -18,7 +32,7 @@ Every new word in the course, in plain language.
 | **`git revert`** | Undo a commit by adding a new one. Safe when others share the code. |
 | **Tag** | A permanent name for a commit, like `model-v1`. |
 
-## Chapter 02 · The lunchbox
+## Module 02 · The lunchbox
 
 | Word | Plain words |
 |---|---|
@@ -32,7 +46,7 @@ Every new word in the course, in plain language.
 | **Root** | The all-powerful user. Don't run your model as root. |
 | **Health check** | A small command Docker runs to see if the app really answers. |
 
-## Chapter 03 · The inspector at the door
+## Module 03 · The inspector at the door
 
 | Word | Plain words |
 |---|---|
@@ -42,6 +56,7 @@ Every new word in the course, in plain language.
 | **Exit code** | How programs say if they worked. `0` is success. Anything else stops the pipeline. |
 | **Workflow** | A YAML file in `.github/workflows/` that tells GitHub what to run. |
 | **Artifact** | A file that a run keeps, like the model card. |
+| **F1** | A score from 0 to 1 that's high only when the model is right **and** finds most of what it looks for. |
 | **Pull request (PR)** | A proposed change that others can review before it's merged. |
 
 ## Course words
@@ -51,3 +66,4 @@ Every new word in the course, in plain language.
 | **Stage 1 · Do the lab** | Build the lab at `~/ticket-triage` and solve it yourself. |
 | **Stage 2 · Check it** | `make check` solves a throwaway copy and must end GREEN. |
 | **Checkpoint** | `make score`, or `bash .lab/checkpoint.sh 1`: scores your own project out of 3. |
+| **pet-service** | The Pet Shelter Helper's model from the Python course, at `~/pet-service`. |

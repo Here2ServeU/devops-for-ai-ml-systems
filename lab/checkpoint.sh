@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scores your own ~/ticket-triage.   bash .lab/checkpoint.sh <chapter: 1, 2 or 3>
+# Scores your own ~/ticket-triage.   bash .lab/checkpoint.sh <module: 1, 2 or 3>
 # It only reads your project. It changes nothing.
 cd "${LAB_DIR:-$HOME/ticket-triage}" || exit 2
 score=0
@@ -33,7 +33,7 @@ case "${1:-}" in
   3) check "The bad change was reverted, not hidden"  "bash .lab/break_it.sh, then git revert --no-edit HEAD" reverted
      check "The quality gate passes"                  "python3 src/train.py, then python3 src/evaluate.py" gate_passes
      check "The bar is still 85%"                     "put \"min_accuracy\": 0.85 back in params.json" bar_kept ;;
-  *) echo "Usage: bash .lab/checkpoint.sh <chapter: 1, 2 or 3>"; exit 2 ;;
+  *) echo "Usage: bash .lab/checkpoint.sh <module: 1, 2 or 3>"; exit 2 ;;
 esac
 echo
 echo "Score: $score / 3"
