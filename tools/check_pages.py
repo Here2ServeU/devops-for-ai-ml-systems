@@ -1,7 +1,7 @@
 """Checks every page of the course. No extra packages needed.   python3 tools/check_pages.py
 
 1. Every link to a file in this repo works.
-2. No page uses the old names (chapter folders, or the old repo name).
+2. No page uses the old names (chapter and module folders, or the old repo name).
 3. No lesson page is above grade 8 (Flesch-Kincaid, the same rule as Python for AI/ML Systems).
 """
 import re
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_GRADE = 8.0
 LONG = 25
 PAGES = [p for p in sorted(ROOT.rglob("*.md")) if ".git" not in p.parts]
-LESSONS = [ROOT / "README.md", ROOT / "START-HERE.md", *sorted(ROOT.glob("module-0*/README.md"))]
+LESSONS = [ROOT / "README.md", ROOT / "START-HERE.md", *sorted(ROOT.glob("stage-*/lesson-*/*.md"))]
 
 
 def prose(markdown):
@@ -73,8 +73,8 @@ def main():
         for link in re.findall(r"\]\(([^)#\s]+)[^)]*\)", text):
             if "://" not in link and not (page.parent / link).exists():
                 problems.append(f"{name}: broken link {link}")
-        if page.name != "CHANGELOG.md":
-            for old in re.findall(r"chapter-0\d-[a-z-]+|devops-for-ai-ml(?!-systems)", text):
+        if page.name != "CHANGELOG.md" and not page.parent.name.startswith("module-"):   # those only say where the lesson went
+            for old in re.findall(r"chapter-0\d-[a-z-]+|[Mm]odule[- ]0\d|stage-1-local|devops-for-ai-ml(?!-systems)", text):
                 problems.append(f"{name}: old name {old}")
     print("  grade  page")
     for page in LESSONS:

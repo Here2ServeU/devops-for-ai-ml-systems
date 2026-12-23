@@ -16,7 +16,7 @@ python3 src/evaluate.py
 
 step "4/4 BUILD  package it"
 if [ ! -f Dockerfile ]; then
-  echo "no Dockerfile yet - skipping build (you write it in Module 02)"
+  echo "no Dockerfile yet - skipping build (you write it in Lesson 2.1's practice)"
 elif command -v docker >/dev/null && docker info >/dev/null 2>&1; then
   TAG=$(git rev-parse --short HEAD 2>/dev/null || echo dev)
   docker build -q -t pet-service:"$TAG" . >/dev/null

@@ -1,36 +1,63 @@
-# Start here: set up your computer
+# Start here
 
-You do this once. **Time:** about 10 minutes. **Cost:** nothing.
-Go in order. After each step, compare your screen with **You should see**.
+You do this once. It costs nothing. Setup time is not part of the lesson time.
 
-> **Coming from *Python for AI/ML Systems*?** You used your normal terminal there. This course needs a **Linux**
-> shell, because containers are built for Linux. If you did *Linux for AI/ML*, you already have one.
+## 1. Watch one video
 
-## 1. Get a Linux shell with Docker
+It shows how to install Git, Python and VS Code. Pause when you need to, and type along.
 
-Pick one. If you did [Linux for AI/ML](https://github.com/Here2ServeU/linux-for-ai-ml-systems), use the same one.
-
-| Your computer | Do this |
+| Your computer | Video |
 |---|---|
-| **Any (browser only)** | This repo → **Code → Codespaces → Create**. Python, Docker and `gh` are already inside. Skip to step 3. |
-| **Windows** | PowerShell as administrator: `wsl --install -d Ubuntu-24.04`, restart, open **Ubuntu** |
-| **Mac** | `brew install --cask multipass`, then `multipass launch 24.04 --name ailab --disk 15G --memory 2G`, then `multipass shell ailab` |
-| **Linux** | Your normal terminal |
+| **Mac** | [Install Git, Python and VS Code on a Mac](https://www.youtube.com/watch?v=8ZIiXg4XOY0) |
+| **Windows** | [Install Git, Python and VS Code on Windows](https://www.youtube.com/watch?v=f091sbQSv7I) |
 
-> **Mac, already have `ailab` from the Linux course?** Give it more room, once, from the macOS terminal:
-> `multipass stop ailab`, then `multipass set local.ailab.disk=15G` and `multipass set local.ailab.memory=2G`.
+**Can't install anything?** Use your browser instead. On this repo's GitHub page, choose **Code → Codespaces → Create**.
+Python, Docker and `gh` are already inside. You need a GitHub account, and the free plan has a monthly limit. Skip to step 4.
 
-## 2. Install the tools (inside your Linux shell)
+## 2. Check it
 
-```bash
-sudo apt update && sudo apt install -y git curl python3 python3-venv make docker.io gh
-sudo usermod -aG docker $USER      # lets you run docker without sudo
+Open a **new** terminal.
+
+| Mac · Linux | Windows |
+|---|---|
+| `git version` | `git version` |
+| `python3 -V` | `python -V` |
+
+**You should see:** a version number from each one. Python should be 3.11 or newer.
+
+## 3. Get ready for this course
+
+**On Windows, there's one more step.** Containers are built for Linux, so these labs run in a Linux terminal.
+Open PowerShell as administrator, and type:
+
+```powershell
+wsl --install -d Ubuntu-24.04
 ```
 
-**Now close the terminal and open a new one.** The docker line only takes effect in a new session.
-On a Mac, type `exit`, then `multipass shell ailab` again.
+Restart, and open **Ubuntu** from the Start menu. From here on, type every command there, and follow the **Linux** steps.
 
-## 3. Tell git who you are
+**Tools for later lessons.** You can start Stage 1 without them.
+
+| You need | From | Mac | Linux, and Ubuntu on Windows |
+|---|:-:|---|---|
+| **Docker** | Lesson 2.1 | Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/), and open it | The commands below |
+| **A GitHub account** | Lesson 3.1 | Free, at [github.com](https://github.com/signup) | The same |
+| **`gh`** | Lesson 3.1 | Get it at [cli.github.com](https://cli.github.com) | The commands below |
+
+On Linux, these lines install everything:
+
+```bash
+sudo apt update && sudo apt install -y git curl python3 python3-venv make docker.io docker-compose-v2 gh
+sudo usermod -aG docker $USER
+```
+
+**Now close the terminal, and open a new one.** The second line only works after that.
+
+> **Did *Linux for AI/ML Systems* on a Mac?** Your `ailab` Linux works here too. Follow the Linux steps inside it.
+> Give it more room first, from the Mac terminal: `multipass stop ailab`, then
+> `multipass set local.ailab.disk=15G` and `multipass set local.ailab.memory=2G`.
+
+## 4. Tell Git who you are
 
 Every change you save will carry this name.
 
@@ -39,29 +66,27 @@ git config --global user.name "Your Name"
 git config --global user.email you@example.com
 ```
 
-## 4. Get the course and check your machine
+## 5. Get the course
 
-In Codespaces the course is already there, so skip the `git clone` part: start with `cd ~/devops-for-ai-ml-systems`.
+In Codespaces, the course is already there. Skip the first line.
 
 ```bash
 cd ~ && git clone https://github.com/Here2ServeU/devops-for-ai-ml-systems
-cd devops-for-ai-ml-systems && bash setup/doctor.sh
+cd ~/devops-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
-**You should see:** every line says `[OK]`. A `[WARN]` line prints its own fix.
-Docker can wait until Module 02, and `gh` until the last steps of Module 03.
+**You should see:** `[OK]` lines. A `[WARN]` line prints its own fix. Docker can wait until Lesson 2.1, and `gh` until Lesson 3.1.
 
-## 5. Start Module 00
+## 6. Start
 
-Open the [Module 00 lab guide](module-00/README.md). It starts with the model you built in Python.
+Open **[Lesson 1.1: Open the Counter](stage-1/lesson-1-1/README.md)**.
 
-## If you get stuck
+## Stuck?
 
 | You see | Do this |
 |---|---|
 | `permission denied` from docker | `sudo usermod -aG docker $USER`, then open a **new** terminal |
-| `Cannot connect to the Docker daemon` | `sudo service docker start` |
-| `Please tell me who you are` | Do step 3 |
+| `Cannot connect to the Docker daemon` | Mac: open Docker Desktop. Linux: `sudo service docker start` |
+| `Please tell me who you are` | Do step 4 |
 | `ensurepip is not available` | `sudo apt install -y python3-venv` |
-| `command not found` on a Mac | You're still in macOS. Run `multipass shell ailab` first |
 | Stuck for 15 minutes? | Switch to Codespaces. It runs in your browser, and the course works the same there |

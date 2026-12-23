@@ -1,38 +1,83 @@
-# The Course Map: the bakery
+# Course map
 
-You bring the Pet Shelter Helper's model from *Python for AI/ML Systems*, and you ship it.
-Modules 01 to 03 teach each skill on a second, simpler project, **ticket-triage**, then use it on the pets.
-Each module adds **one block** to your map. Every block has three names: the **picture**,
-the **plain words**, and the **real term** (so you can search for it and say it in interviews).
+**Course 3 of 12** · Foundations 3 of 4 · 120 minutes · 3 stages, 5 lessons, in sections of 3 to 5 minutes, plus a lab
+
+## The one picture
+
+Your model is a cake, and you run the bakery: **the counter, the recipe, the lunchbox, and the inspector at the door.**
 
 ```text
-  Python for AI/ML ──▶ 00 The counter: save it, test it, serve it
-                                   │
-                                   ▼
-   code ─┐
-   data ─┤      ┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
- params ─┼────▶ │ 01 The recipe    │ ───▶ │ 02 The lunchbox  │ ───▶ │ 03 The inspector │ ───▶ users
- python ─┘      │ and the receipt  │      │                  │      │ at the door      │
-                └──────────────────┘      └──────────────────┘      └──────────────────┘
-                 Same inputs,              Pack it once.             No green, no ship.
-                 same model.               Run it anywhere.
+   1.1               1.2               2.1 + 2.2             3.1
+ the counter  ->  the recipe    ->   the lunchbox    ->   the inspector  ->  users
+ /predict         same model,        one box, then        48.3% is
+ 0.844            every time         a team of two        stopped
 ```
 
-| # | Picture | Plain words | Real term | Your proof |
-|:-:|---|---|---|---|
-| 00 | The counter | Save the model, test it, and let other programs ask it | Model file, unit test, API (FastAPI), health and readiness checks | The kitten gets `0.844`, the dragon is refused, `Score: 3 / 3` |
-| 01 | The recipe and the receipt | Pin everything that decides the model, and write it down | Reproducible training, seed, `git`, model card | Same fingerprint twice, tag `model-v1`, `Score: 3 / 3` |
-| 02 | The lunchbox | The model and everything it needs, with nothing secret inside | Container image, `Dockerfile`, `.dockerignore`, non-root user | `docker ps` says *healthy*, `Score: 3 / 3` |
-| 03 | The inspector at the door | A robot runs the same checks on every change | CI/CD pipeline, quality gate, exit codes, GitHub Actions | 48.3% blocked, revert, green, `Score: 3 / 3` |
+## Stage 1: Serve It and Save the Recipe (50 min)
+
+**Goal:** put a model online, then make sure you can bake the same one again.
+
+| Lesson | Section | Time |
+|---|---|:-:|
+| **[1.1 Open the Counter](stage-1/lesson-1-1/README.md)** | The Model That Vanished | 3 min |
+| | Save and Test It | 5 min |
+| | Serve It | 4 min |
+| | Alive or Ready? | 4 min |
+| | Lab and checkpoint | 9 min |
+| **[1.2 Ship the Model Like Code](stage-1/lesson-1-2/README.md)** | Two Runs, Two Models | 4 min |
+| | The Four Inputs | 4 min |
+| | Git, Your Time Machine | 4 min |
+| | A Receipt for Every Model | 4 min |
+| | Lab and checkpoint | 9 min |
+
+## Stage 2: Pack It and Run It (45 min)
+
+**Goal:** put the model in one safe box, then run a small team of boxes.
+
+| Lesson | Section | Time |
+|---|---|:-:|
+| **[2.1 Pack It Once](stage-2/lesson-2-1/README.md)** | Works on My Machine | 3 min |
+| | Image vs Container | 4 min |
+| | The Dockerfile, Line by Line | 5 min |
+| | What Never Goes in the Box | 4 min |
+| | Lab and checkpoint | 9 min |
+| **[2.2 Run a Team With Docker Compose](stage-2/lesson-2-2/README.md)** | Why One Box Is Not Enough | 3 min |
+| | The Compose File | 5 min |
+| | Start, Check, Stop | 4 min |
+| | Lab and checkpoint | 8 min |
+
+## Stage 3: Guard the Door (25 min)
+
+**Goal:** stop a bad model before users meet it.
+
+| Lesson | Section | Time |
+|---|---|:-:|
+| **[3.1 No Green, No Ship](stage-3/lesson-3-1/README.md)** | The Harmless Change | 4 min |
+| | The Quality Gate | 4 min |
+| | GitHub Actions, Line by Line | 5 min |
+| | When It Is Red | 3 min |
+| | Lab and checkpoint | 9 min |
+
+## The promise, and what proves it
+
+`make ready` runs one check for each lesson.
+
+| The promise | Lesson | What proves it |
+|---|:-:|---|
+| Online | 1.1 | The kitten gets `0.844`, and the dragon is refused |
+| Repeatable | 1.2 | Both runs give the same fingerprint, and the commit is tagged `model-v1` |
+| Packed safely | 2.1 | `docker ps` says healthy, with no secrets in the box |
+| Part of a small system | 2.2 | Both services are up, and the API answers |
+| Stopped at the door | 3.1 | The 48.3% model is blocked |
 
 ## Follow one model all the way back
 
 > running container → **image tag** → **git commit** → **receipt** → **data fingerprint**
 
-By the end you can walk that chain in under a minute.
+By the end, you can walk that chain in under a minute.
 
-## Where this course leads
+## Where it leads
 
-*Cloud for AI/ML* is the last prerequisite. Then *Zero to AI/ML Systems Engineering* builds a whole platform around a
-model like yours, and *ARK Agent Platform* runs AI agents the same way: as files, in git, behind checks.
-See [docs/READY-FOR-Z2AI-AND-ARK.md](docs/READY-FOR-Z2AI-AND-ARK.md).
+- **Next:** Cloud for AI/ML Systems, the last foundation.
+- **Later:** Chapters 06, 09, 14 and 15 of [Zero to AI/ML Systems Engineering](https://github.com/Here2ServeU/zero-2-ai-systems-engineer),
+  and Lessons 01 and 02 of the ARK Agent Platform. See [the skill map](docs/READY-FOR-Z2AI-AND-ARK.md).

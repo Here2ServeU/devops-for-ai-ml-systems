@@ -1,0 +1,19 @@
+# The Lesson 2.2 answer: two services, connected by name, and a volume that lasts.
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      ORDERS_URL: http://orders:8080
+    depends_on:
+      orders:
+        condition: service_healthy
+
+  orders:
+    build: ./orders
+    volumes:
+      - order-book:/data
+
+volumes:
+  order-book:

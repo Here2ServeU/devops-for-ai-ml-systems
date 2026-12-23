@@ -2,7 +2,7 @@
 
 Every new word in the course, in plain language.
 
-## Module 00 · The counter
+## Lesson 1.1 · The counter
 
 | Word | Plain words |
 |---|---|
@@ -16,7 +16,7 @@ Every new word in the course, in plain language.
 | **`/ready`** | "Can you answer?" The model is loaded. |
 | **Environment variable** | A setting you give a program from outside its code. |
 
-## Module 01 · The recipe and the receipt
+## Lesson 1.2 · The recipe and the receipt
 
 | Word | Plain words |
 |---|---|
@@ -32,7 +32,7 @@ Every new word in the course, in plain language.
 | **`git revert`** | Undo a commit by adding a new one. Safe when others share the code. |
 | **Tag** | A permanent name for a commit, like `model-v1`. |
 
-## Module 02 · The lunchbox
+## Lesson 2.1 · The lunchbox
 
 | Word | Plain words |
 |---|---|
@@ -46,7 +46,18 @@ Every new word in the course, in plain language.
 | **Root** | The all-powerful user. Don't run your model as root. |
 | **Health check** | A small command Docker runs to see if the app really answers. |
 
-## Module 03 · The inspector at the door
+## Lesson 2.2 · The team
+
+| Word | Plain words |
+|---|---|
+| **Service** | One part of your app, like the API or the order book. |
+| **Docker Compose** | A tool that starts many containers from one file. |
+| **Compose file** | A list of services and settings: `compose.yaml`. |
+| **Volume** | Storage that stays after a container is gone. |
+| **Network** | How containers reach each other. On it, a service's name is its address. |
+| **`localhost`** | "This computer." Inside a container, it means the container itself. |
+
+## Lesson 3.1 · The inspector at the door
 
 | Word | Plain words |
 |---|---|
@@ -63,7 +74,10 @@ Every new word in the course, in plain language.
 
 | Word | Plain words |
 |---|---|
-| **Stage 1 · Do the lab** | Build the lab at `~/ticket-triage` and solve it yourself. |
-| **Stage 2 · Check it** | `make check` solves a throwaway copy and must end GREEN. |
-| **Checkpoint** | `make score`, or `bash .lab/checkpoint.sh 1`: scores your own project out of 3. |
+| **Stage** | A group of lessons with one goal. This course has three. |
+| **Lab** | The hands-on part of a lesson. You build it in your home folder. |
+| **`make check`** | Solves a throwaway copy of the lab, and must end GREEN. |
+| **Checkpoint** | `make score`, or `bash .lab/checkpoint.sh 1.2`: scores your own project out of 3. |
+| **Practice** | Extra time. You use the same skill on your own model. |
+| **ticket-triage** | A tiny model that labels support tickets, at `~/ticket-triage`. |
 | **pet-service** | The Pet Shelter Helper's model from the Python course, at `~/pet-service`. |

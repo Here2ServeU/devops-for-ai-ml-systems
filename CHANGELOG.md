@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-23 · 3 stages, 5 lessons
+
+The course now has **3 stages and 5 lessons** in 120 minutes, to match the course map and the Python course.
+
+| Before | Now |
+|---|---|
+| Module 00 | Lesson 1.1: Open the Counter |
+| Module 01 | Lesson 1.2: Ship the Model Like Code |
+| Module 02 | Lesson 2.1: Pack It Once |
+| (new) | Lesson 2.2: Run a Team With Docker Compose |
+| Module 03 | Lesson 3.1: No Green, No Ship |
+
+- **New Lesson 2.2.** The ticket model gets a second service, an order book. One Compose file starts both.
+- **Practice pages.** "Same skill, your Pet Shelter Helper" moved out of lesson time and into each lesson's `PRACTICE.md`.
+- **Checkpoints use lesson numbers:** `bash .lab/checkpoint.sh 1.2`, `2.1`, `2.2` or `3.1`. For the pets, it's `1.1` or `ship`.
+- **`make ready`** has one line for each lesson. The pet practice is now a bonus.
+- **The labs run on a Mac too,** and GitHub checks the parts that don't need Docker on one.
+- The ticket and pet models, and every score in them, are unchanged.
+
+**Already cloned it?** Run `git pull`. Then use `make reset` in your lesson's folder, because an older `~/ticket-triage`
+doesn't have the second service. Each old module folder has a link to its new lesson.
+
 ## 2026-12-22 · Lined up with Python for AI/ML Systems
 
 - **New Module 00, Open the Counter:** save a model, test it, and put it online with FastAPI. The Python course

@@ -1,0 +1,11 @@
+# Lesson 2.2 starter: a team of one. The three missions add the order book.
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    # Mission 2: tell the API where the order book is
+
+  # Mission 1: add the orders service
+
+# Mission 3: keep the orders in a named volume
