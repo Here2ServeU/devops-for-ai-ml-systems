@@ -1,4 +1,4 @@
-# The Lesson 2.2 answer: two services, connected by name, and a volume that lasts.
+# The Lesson 4 answer: two services, connected by name, and a volume that lasts.
 services:
   api:
     build: .

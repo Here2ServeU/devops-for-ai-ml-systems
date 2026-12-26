@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 3.1: pretend someone pushed a 'harmless' tuning change.
+# Lesson 5: pretend someone pushed a 'harmless' tuning change.
 set -e
 cd "${LAB_DIR:-$HOME/ticket-triage}"
 python3 - <<'P'

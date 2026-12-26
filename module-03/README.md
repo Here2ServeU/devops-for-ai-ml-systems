@@ -1,5 +1,5 @@
 # Module 03 has moved
 
-It is now **[Lesson 3.1: No Green, No Ship](../stage-3/lesson-3-1/README.md)**.
+It is now **[Lesson 5: No Green, No Ship](../lesson-05-no-green-no-ship/README.md)**.
 
 Start from the [course front page](../README.md).

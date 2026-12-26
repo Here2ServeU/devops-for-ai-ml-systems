@@ -1,4 +1,4 @@
-# Lesson 2.2 starter: a team of one. The three missions add the order book.
+# Lesson 4 starter: a team of one. The three missions add the order book.
 services:
   api:
     build: .

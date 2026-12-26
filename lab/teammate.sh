@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 1.2: pretend a teammate quietly edited the training data.
+# Lesson 2: pretend a teammate quietly edited the training data.
 set -e
 cd "${LAB_DIR:-$HOME/ticket-triage}"
 python3 - <<'P'

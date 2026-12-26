@@ -61,7 +61,7 @@ first_commit() {
   git add -A && git commit -q -m "$1"
 }
 
-# Lesson 1.1: the Pet Shelter Helper's model, as a project of its own at ~/pet-service
+# Lesson 1: the Pet Shelter Helper's model, as a project of its own at ~/pet-service
 use_pet_lab() {
   HOME_LAB="$HOME/pet-service"
   LAB="${PET_DIR:-$HOME_LAB}"
@@ -78,14 +78,14 @@ fresh_pet_copy() {
   first_commit "baseline: the Pet Shelter Helper's model"
 }
 
-# The three answers from Lesson 1.1, for anyone who starts at a later lesson
+# The three answers from Lesson 1, for anyone who starts at a later lesson
 solve_pet_lab() {
   cp "$REPO_ROOT/solutions/pet-service/src/"*.py src/
   cp "$REPO_ROOT/solutions/pet-service/tests/"*.py tests/
   git add -A && git commit -q -m "save, test and serve the model"
 }
 
-# Lesson 2.1 starts here: seed pinned, model trained, and a pretend secret in .env
+# Lesson 3 starts here: seed pinned, model trained, and a pretend secret in .env
 to_end_of_1_2() {
   cd "$LAB"
   python3 - <<'P'
@@ -101,7 +101,7 @@ P
   python3 src/train.py >/dev/null
 }
 
-# Lesson 2.2 starts here: the safe Dockerfile from Lesson 2.1 is committed
+# Lesson 4 starts here: the safe Dockerfile from Lesson 3 is committed
 to_end_of_2_1() {
   to_end_of_1_2
   cp Dockerfile.fixed Dockerfile && cp .dockerignore.fixed .dockerignore
@@ -109,7 +109,7 @@ to_end_of_2_1() {
   git diff --cached --quiet || git commit -q -m "safe Dockerfile and .dockerignore"
 }
 
-# Lesson 3.1 starts here: the two-service compose.yaml from Lesson 2.2 is committed
+# Lesson 5 starts here: the two-service compose.yaml from Lesson 4 is committed
 to_end_of_2_2() {
   to_end_of_2_1
   grep -Eq 'ORDERS_URL.*//orders:8080' compose.yaml || cp compose.yaml.fixed compose.yaml

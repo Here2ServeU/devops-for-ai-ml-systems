@@ -2,7 +2,7 @@
 # Each lesson has its own Makefile (make local / reset / clean / score / check).
 
 SHELL    := /bin/bash
-LESSONS  := $(sort $(wildcard stage-*/lesson-*))
+LESSONS  := $(sort $(wildcard lesson-*))
 
 .DEFAULT_GOAL := help
 .PHONY: help tools check ready pages
@@ -11,7 +11,7 @@ help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-6s %s\n", $$1, $$2}'
 	@echo ""
 	@echo "  To do a lab, go into its lesson first, for example:"
-	@echo "      cd stage-1/lesson-1-1 && make help"
+	@echo "      cd lesson-01-open-the-counter && make help"
 
 tools: ## Check your machine
 	bash setup/doctor.sh

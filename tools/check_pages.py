@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_GRADE = 8.0
 LONG = 25
 PAGES = [p for p in sorted(ROOT.rglob("*.md")) if ".git" not in p.parts]
-LESSONS = [ROOT / "README.md", ROOT / "START-HERE.md", *sorted(ROOT.glob("stage-*/lesson-*/*.md"))]
+LESSONS = [ROOT / "README.md", ROOT / "START-HERE.md", *sorted(ROOT.glob("lesson-*/*.md"))]
 
 
 def prose(markdown):
@@ -74,8 +74,15 @@ def main():
             if "://" not in link and not (page.parent / link).exists():
                 problems.append(f"{name}: broken link {link}")
         if page.name != "CHANGELOG.md" and not page.parent.name.startswith("module-"):   # those only say where the lesson went
-            for old in re.findall(r"chapter-0\d-[a-z-]+|[Mm]odule[- ]0\d|stage-1-local|devops-for-ai-ml(?!-systems)", text):
+            for old in re.findall(r"chapter-0\d-[a-z-]+|[Mm]odule[- ]0\d|stage-\d\b|[Ll]essons? \d\.\d|devops-for-ai-ml(?!-systems)", text):
                 problems.append(f"{name}: old name {old}")
+    for page in sorted(ROOT.glob("lesson-*/README.md")):
+        text = page.read_text(encoding="utf-8")
+        parts = ["## The story", "**Your station:**", "## New words", "## Lab", "## Break it, then fix it", "## Checkpoint",
+                 "## Stuck?", "## Self-check", "## Teach it back", "## Your win"]
+        places = [text.find("\n" + part) for part in parts]
+        if -1 in places or places != sorted(places) or "**Guess first:**" not in text:
+            problems.append(f"{page.parent.name}: a part of the lesson layout is missing or out of order")
     print("  grade  page")
     for page in LESSONS:
         grade, _, _ = measure(page)

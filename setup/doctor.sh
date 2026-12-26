@@ -15,8 +15,8 @@ if command -v python3 >/dev/null && python3 -c 'import sys; sys.exit(sys.version
 if python3 -c 'import ensurepip' 2>/dev/null; then ok "Python can build a box (venv)"; else warn "Python can't build a box (needed for ~/pet-service)" "sudo apt update && sudo apt install -y python3-venv"; fi
 if git config user.name >/dev/null 2>&1 && git config user.email >/dev/null 2>&1; then ok "git knows you: $(git config user.name)"; else warn "git doesn't know your name yet" "git config --global user.name \"Your Name\" && git config --global user.email you@example.com"; fi
 if command -v docker >/dev/null && docker info >/dev/null 2>&1; then ok "Docker is running"
-elif command -v docker >/dev/null; then warn "Docker is installed but not usable (needed from Lesson 2.1)" "$(fix 'open Docker Desktop, and wait until it says it is running' "sudo service docker start; sudo usermod -aG docker \$USER, then open a new terminal")"
-else warn "Docker is missing (needed from Lesson 2.1)" "$(fix 'install Docker Desktop (see START-HERE.md)' 'sudo apt update && sudo apt install -y docker.io docker-compose-v2')"; fi
-if docker compose version >/dev/null 2>&1; then ok "Docker Compose"; else warn "Docker Compose is missing (needed for Lesson 2.2)" "$(fix 'it comes with Docker Desktop (see START-HERE.md)' 'sudo apt update && sudo apt install -y docker-compose-v2')"; fi
-if command -v gh >/dev/null; then ok "GitHub CLI (gh)"; else warn "gh is missing (needed for the GitHub steps in Lesson 3.1)" "$(fix 'get it at https://cli.github.com' 'sudo apt update && sudo apt install -y gh')"; fi
-echo; echo "Stage 1 needs git and Python. Stage 2 adds Docker. Stage 3 adds gh and a free GitHub account."
+elif command -v docker >/dev/null; then warn "Docker is installed but not usable (needed from Lesson 3)" "$(fix 'open Docker Desktop, and wait until it says it is running' "sudo service docker start; sudo usermod -aG docker \$USER, then open a new terminal")"
+else warn "Docker is missing (needed from Lesson 3)" "$(fix 'install Docker Desktop (see START-HERE.md)' 'sudo apt update && sudo apt install -y docker.io docker-compose-v2')"; fi
+if docker compose version >/dev/null 2>&1; then ok "Docker Compose"; else warn "Docker Compose is missing (needed for Lesson 4)" "$(fix 'it comes with Docker Desktop (see START-HERE.md)' 'sudo apt update && sudo apt install -y docker-compose-v2')"; fi
+if command -v gh >/dev/null; then ok "GitHub CLI (gh)"; else warn "gh is missing (needed for the GitHub steps in Lesson 5)" "$(fix 'get it at https://cli.github.com' 'sudo apt update && sudo apt install -y gh')"; fi
+echo; echo "Lessons 1 and 2 need git and Python. Lessons 3 and 4 add Docker. Lesson 5 adds gh and a free GitHub account."

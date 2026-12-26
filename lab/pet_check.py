@@ -81,25 +81,25 @@ def gated():
 
 
 CHECKS = {
-    "1.1": ([("Mission 1 · the model is saved", model_saved,
+    "1": ([("Mission 1 · the model is saved", model_saved,
             "add the joblib.dump line to src/train.py, then run python3 src/train.py"),
            ("Mission 2 · your test catches a model that always says no", tests_catch_always_no,
             "in tests/test_model.py, count the yes answers and assert there's more than 0"),
            ("Mission 3 · the /predict door answers", door_answers,
             "add @app.post(\"/predict\") to src/serve.py; return adopted_soon and chance")],
           "Your model is saved, tested and online. Other programs can ask it now."),
-    "ship": ([("Lesson 1.2 · clean receipt, tagged pet-model-v1", receipt_and_tag,
+    "ship": ([("Lesson 2 · clean receipt, tagged pet-model-v1", receipt_and_tag,
                "commit, run python3 src/train.py, then git tag -a pet-model-v1 -m \"first pet model\""),
-              ("Lesson 2.1 · packed safely", packed_safely,
+              ("Lesson 3 · packed safely", packed_safely,
                "write a Dockerfile and .dockerignore (copy only what it needs, not as root), then commit"),
-              ("Lesson 3.1 · the fake improvement was blocked and reverted", gated,
-               "do Lesson 3.1's practice, git revert it, then run bash pipeline.sh")],
+              ("Lesson 5 · the fake improvement was blocked and reverted", gated,
+               "do Lesson 5's practice, git revert it, then run bash pipeline.sh")],
              "You shipped the Pet Shelter Helper: rebuildable, packed safely, and gated."),
 }
 
 choice = sys.argv[1] if len(sys.argv) > 1 else ""
 if choice not in CHECKS:
-    print("Usage: bash .lab/checkpoint.sh 1.1      (or: ship)")
+    print("Usage: bash .lab/checkpoint.sh 1      (or: ship)")
     sys.exit(2)
 checks, win = CHECKS[choice]
 score = 0
