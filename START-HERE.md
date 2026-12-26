@@ -36,13 +36,13 @@ wsl --install -d Ubuntu-24.04
 
 Restart, and open **Ubuntu** from the Start menu. From here on, type every command there, and follow the **Linux** steps.
 
-**Tools for later lessons.** You can start Stage 1 without them.
+**Tools for later lessons.** You can start Lessons 1 and 2 without them.
 
 | You need | From | Mac | Linux, and Ubuntu on Windows |
 |---|:-:|---|---|
-| **Docker** | Lesson 2.1 | Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/), and open it | The commands below |
-| **A GitHub account** | Lesson 3.1 | Free, at [github.com](https://github.com/signup) | The same |
-| **`gh`** | Lesson 3.1 | Get it at [cli.github.com](https://cli.github.com) | The commands below |
+| **Docker** | Lesson 3 | Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/), and open it | The commands below |
+| **A GitHub account** | Lesson 5 | Free, at [github.com](https://github.com/signup) | The same |
+| **`gh`** | Lesson 5 | Get it at [cli.github.com](https://cli.github.com) | The commands below |
 
 On Linux, these lines install everything:
 
@@ -75,11 +75,11 @@ cd ~ && git clone https://github.com/Here2ServeU/devops-for-ai-ml-systems
 cd ~/devops-for-ai-ml-systems && bash setup/doctor.sh
 ```
 
-**You should see:** `[OK]` lines. A `[WARN]` line prints its own fix. Docker can wait until Lesson 2.1, and `gh` until Lesson 3.1.
+**You should see:** `[OK]` lines. A `[WARN]` line prints its own fix. Docker can wait until Lesson 3, and `gh` until Lesson 5.
 
 ## 6. Start
 
-Open **[Lesson 1.1: Open the Counter](stage-1/lesson-1-1/README.md)**.
+Open **[Lesson 1: Open the Counter](lesson-01-open-the-counter/README.md)**.
 
 ## Stuck?
 

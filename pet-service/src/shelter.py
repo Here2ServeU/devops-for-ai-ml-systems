@@ -14,7 +14,7 @@ CLUES = ["age_years", "kind", "size", "house_trained"]
 
 
 def to_clues(pets):
-    """Turn words into 1/0 columns, like Lesson 2.2 of the Python course."""
+    """Turn words into 1/0 columns, like Lesson 4 of the Python course."""
     return pd.get_dummies(pets[CLUES], columns=["kind", "size", "house_trained"])
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lesson 3.1 practice: pretend a teammate found a way to raise the pet model's accuracy.
+# Lesson 5 practice: pretend a teammate found a way to raise the pet model's accuracy.
 set -e
 cd "${PET_DIR:-$HOME/pet-service}"
 grep -q '"class_weight": "balanced"' params.json || { echo "nothing to change: it's already tuned. Run: git revert --no-edit HEAD"; exit 1; }

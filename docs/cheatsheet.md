@@ -1,6 +1,6 @@
 # Cheat sheet · DevOps for AI/ML Systems
 
-## The counter: save, test, serve (Lesson 1.1)
+## The counter: save, test, serve (Lesson 1)
 
 | Command | What it does |
 |---|---|
@@ -10,7 +10,7 @@
 | `uvicorn serve:app --app-dir src --port 8000` | Put the model online |
 | `curl -s localhost:8000/ready` | Can it answer yet? |
 
-## Git: the time machine (Lesson 1.2)
+## Git: the time machine (Lesson 2)
 
 | Command | What it does |
 |---|---|
@@ -22,7 +22,7 @@
 | `git revert HEAD` | Undo a commit safely, with a new commit |
 | `git tag -a model-v1 -m "why"` | Name a commit so you can find it again |
 
-## Docker: the lunchbox (Lesson 2.1)
+## Docker: the lunchbox (Lesson 3)
 
 | Command | What it does |
 |---|---|
@@ -34,7 +34,7 @@
 | `docker run --env-file .env IMAGE` | Give secrets at run time, never at build time |
 | `docker rm -f x` | Stop and delete a container |
 
-## Docker Compose: the team (Lesson 2.2)
+## Docker Compose: the team (Lesson 4)
 
 | Command | What it does |
 |---|---|
@@ -43,7 +43,7 @@
 | `docker compose down` | Stop everyone. Named volumes stay |
 | `docker compose down -v` | Stop everyone, and delete the volumes. **No undo.** |
 
-## Pipeline: the inspector (Lesson 3.1)
+## Pipeline: the inspector (Lesson 5)
 
 | Command | What it does |
 |---|---|

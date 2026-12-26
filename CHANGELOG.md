@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-25: the same layout as Python for AI/ML Systems
+
+**5 lessons, numbered 1 to 5**, with no stages. The labs, the scores and the times did not change.
+
+| Before | Now |
+|---|---|
+| Lesson 1.1 | Lesson 1: Open the Counter |
+| Lesson 1.2 | Lesson 2: Ship the Model Like Code |
+| Lesson 2.1 | Lesson 3: Pack It Once |
+| Lesson 2.2 | Lesson 4: Run a Team With Docker Compose |
+| Lesson 3.1 | Lesson 5: No Green, No Ship |
+
+- **Folders** are named `lesson-01-open-the-counter` and so on. Links to the old `stage-…` folders stop working.
+- **Old lesson numbers still work** in the checkpoint, so `checkpoint.sh 1.2` and `checkpoint.sh 2` do the same thing.
+- **Every lesson** names its station, asks you to guess first, and has a Stuck? table that says what each error means.
+
+**Already started?** Your `~/pet-service` and `~/ticket-triage` folders are safe. Keep working in them.
+Does `.lab/checkpoint.sh 2` only print `Usage`? That's the older copy. Run `make score` in the lesson's folder.
+
 ## 2026-12-23 · 3 stages, 5 lessons
 
 The course now has **3 stages and 5 lessons** in 120 minutes, to match the course map and the Python course.

@@ -7,9 +7,9 @@ use_box() {
   export PATH="$box/bin:$PATH"
 }
 
-# A solved pet lab, for the pet steps in Lessons 1.2, 2.1 and 3.1
+# A solved pet lab, for the pet steps in Lessons 2, 3 and 5
 solved_pet_lab() {
-  bash "$REPO/stage-1/lesson-1-1/start.sh" --solved >/dev/null
+  bash "$REPO/lesson-01-open-the-counter/start.sh" --solved >/dev/null
   cd "$PET_DIR"
   use_box
 }

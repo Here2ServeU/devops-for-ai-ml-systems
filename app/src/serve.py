@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Serve the model over HTTP.  GET /health   GET /ready   GET /predict?text=server+is+down
-Lesson 2.2 sets ORDERS_URL, so every answer is also written in the order book."""
+Lesson 4 sets ORDERS_URL, so every answer is also written in the order book."""
 import http.server, json, math, os, signal, sys, urllib.parse, urllib.request
 from pathlib import Path
 
